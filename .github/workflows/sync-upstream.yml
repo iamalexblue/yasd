@@ -2,8 +2,11 @@ name: Sync Upstream
 
 on:
   schedule:
-    - cron: '0 4 * * *'  # 每天中午12点 (UTC+8)
-  workflow_dispatch:       # 手动触发
+    - cron: '0 20 * * *'  # 每天凌晨4点 (UTC+8), 即 UTC 20:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   sync:
@@ -21,5 +24,12 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/geekdada/yasd.git
           git fetch upstream master
+          UPSTREAM=$(git rev-parse upstream/master)
+          LOCAL=$(git rev-parse master)
+          if [ "$UPSTREAM" = "$LOCAL" ]; then
+            echo "Already up to date."
+            exit 0
+          fi
+          echo "Upstream has new commits, syncing..."
           git rebase upstream/master
           git push origin master --force-with-lease
