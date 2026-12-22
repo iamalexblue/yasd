@@ -3,7 +3,7 @@ import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { List, AutoSizer, ListRowRenderer } from 'react-virtualized'
 import { css } from '@emotion/react'
-import { SearchIcon } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import useSWR, { mutate } from 'swr'
 
 import BottomPanel from '@/components/BottomPanel'
@@ -11,8 +11,10 @@ import { ListCell } from '@/components/ListCell'
 import PageTitle from '@/components/PageTitle'
 import { Button } from '@/components/ui/button'
 import { Toggle } from '@/components/ui/toggle'
+import DnsDetailDialog from './components/DnsDetailDialog'
 import DnsSearchPopover from './components/DnsSearchPopover'
-import { DnsResult } from '@/types'
+import { isDnsRecordExpired } from './components/ExpiredBadge'
+import { DnsCacheRecord, DnsResult } from '@/types'
 import fetcher from '@/utils/fetcher'
 import withProfile from '@/utils/with-profile'
 
@@ -21,6 +23,11 @@ const ComponentBase: React.FC = () => {
   const [group, setGroup] = useState<'dynamic' | 'static'>('dynamic')
   const [search, setSearch] = useState('')
   const deferredSearch = useDeferredValue(search)
+  // The record outlives the open state so the dialog keeps its content while closing.
+  const [selectedRecord, setSelectedRecord] = useState<DnsCacheRecord | null>(
+    null,
+  )
+  const [isDetailOpen, setIsDetailOpen] = useState(false)
 
   const { data: dnsResult } = useSWR<DnsResult>('/dns', fetcher, {
     revalidateOnFocus: false,
@@ -52,9 +59,10 @@ const ComponentBase: React.FC = () => {
       })
   }
 
-  const openIpDetail = (ip: string) => {
-    window.open(`https://ip.sb/ip/${ip}`, '_blank', 'noopener noreferrer')
-  }
+  const openDetail = useCallback((record: DnsCacheRecord) => {
+    setSelectedRecord(record)
+    setIsDetailOpen(true)
+  }, [])
 
   const rowRenderer: ListRowRenderer = useCallback(
     ({
@@ -62,14 +70,29 @@ const ComponentBase: React.FC = () => {
       style, // Style object to be applied to row (to position it)
     }) => {
       if (group === 'dynamic') {
-        const record = (list as DnsResult['dnsCache'])[index]
+        const record = (list as ReadonlyArray<DnsCacheRecord>)[index]
+        const timeCostText =
+          typeof record.timeCost === 'number' &&
+          Number.isFinite(record.timeCost)
+            ? `${Math.round(record.timeCost * 1000)}ms`
+            : null
+        const expired = isDnsRecordExpired(record.expiresTime)
 
         return (
           <ListCell
-            interactive={false}
+            interactive
+            role="button"
+            tabIndex={0}
             key={`dynamic-${record.domain}`}
             style={style}
-            className="flex flex-row gap-5 py-1"
+            className="flex flex-row items-center gap-5 py-1 outline-none focus-visible:bg-muted"
+            onClick={() => openDetail(record)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                openDetail(record)
+              }
+            }}
           >
             <div className="flex flex-1 flex-col justify-center overflow-hidden">
               <div className="text-sm truncate">{record.domain}</div>
@@ -79,19 +102,19 @@ const ComponentBase: React.FC = () => {
               <div className="text-xs text-gray-700 dark:text-white/70 leading-tight truncate">
                 {t('dns.result')}: {record.data.join(', ')}
               </div>
-              <div className="text-xs text-gray-700 dark:text-white/70 leading-tight truncate">
-                {t('dns.path')}: {record.path}
-              </div>
+              {(timeCostText || expired) && (
+                <div className="text-xs text-gray-700 dark:text-white/70 leading-tight tabular-nums truncate">
+                  {[timeCostText, expired ? t('dns.expired') : null]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </div>
+              )}
             </div>
-            <div className="flex items-center">
-              <Button
-                title={t('dns.view_dns')}
-                onClick={() => openIpDetail(record.domain)}
-                size="icon"
-                variant="outline"
-              >
-                <SearchIcon />
-              </Button>
+            <div className="flex shrink-0 items-center">
+              <ChevronRight
+                aria-hidden="true"
+                className="size-4 text-muted-foreground"
+              />
             </div>
           </ListCell>
         )
@@ -128,7 +151,7 @@ const ComponentBase: React.FC = () => {
         )
       }
     },
-    [group, list, t],
+    [group, list, openDetail, t],
   )
 
   const toggles = (
@@ -195,6 +218,12 @@ const ComponentBase: React.FC = () => {
           </Button>
         </div>
       </BottomPanel>
+
+      <DnsDetailDialog
+        open={isDetailOpen}
+        onOpenChange={setIsDetailOpen}
+        record={selectedRecord}
+      />
     </>
   )
 }

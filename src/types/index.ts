@@ -89,6 +89,13 @@ export interface Traffic {
   }
 }
 
+export interface TrafficSpeed {
+  in: number
+  out: number
+  downloadSpeedHistory: ReadonlyArray<number>
+  uploadSpeedHistory: ReadonlyArray<number>
+}
+
 export interface ConnectorTraffic {
   outCurrentSpeed: number
   in: number
@@ -111,9 +118,67 @@ export interface Capability {
   enabled: boolean
 }
 
+export type ModuleType = 'internal' | 'local' | 'installed'
+
+export interface ModuleInfo {
+  name: string
+  enabled: boolean
+  type?: ModuleType | (string & {})
+  description?: string | null
+  category?: string | null
+  path?: string
+  header?: Record<string, string>
+  arguments?: Array<unknown>
+  'updated-at'?: number | null
+  sections?: Record<string, number>
+}
+
+export interface ModuleDetail extends ModuleInfo {
+  text?: string
+}
+
 export interface Modules {
   enabled: Array<string>
   available: Array<string>
+  modules?: Array<ModuleInfo>
+}
+
+export type ExternalResourceType =
+  | 'ruleset'
+  | 'domainset'
+  | 'script'
+  | 'policy-group'
+  | 'data'
+
+export interface ExternalResource {
+  path: string
+  type: ExternalResourceType
+  key: string
+  local: boolean
+  ready: boolean
+  updating: boolean
+  // Local resources omit this field. Zero means never downloaded.
+  updatedAt?: number
+  fromModule: string | null
+  error?: string
+}
+
+export interface ExternalResources {
+  defines: Array<ExternalResource>
+}
+
+// Maps each updated key to "success" or an error message.
+export type ExternalResourcesUpdateResult = Record<string, string>
+
+// Fields without a lookup result are null.
+export interface GeoIPResult {
+  address: string
+  // ISO 3166 country code.
+  country: string | null
+  asn: number | null
+  organization: string | null
+  'geoip-db-date': number | null
+  'asn-db-date': number | null
 }
 
 export interface Scriptings {
@@ -152,6 +217,17 @@ export interface EvaluateResult {
   exception?: string
 }
 
+export interface DnsCacheRecord {
+  timeCost: number
+  path: string
+  data: ReadonlyArray<string>
+  domain: string
+  server: string
+  expiresTime: number
+  interface?: string
+  logs?: ReadonlyArray<string>
+}
+
 export interface DnsResult {
   local: ReadonlyArray<{
     data: string
@@ -160,14 +236,7 @@ export interface DnsResult {
     source: string | null
     server: string | null
   }>
-  dnsCache: ReadonlyArray<{
-    timeCost: number
-    path: string
-    data: ReadonlyArray<string>
-    domain: string
-    server: string
-    expiresTime: number
-  }>
+  dnsCache: ReadonlyArray<DnsCacheRecord>
 }
 
 export interface DeviceInfo {

@@ -148,7 +148,7 @@ export const Component = () => {
 
                 {isLoadingCurrentProfileValidation ||
                 isValidatingCurrentProfileValidation ? (
-                  <Loader2Icon className="stroke-black/40 animate-spin w-4 h-4" />
+                  <Loader2Icon className="text-muted-foreground animate-spin w-4 h-4" />
                 ) : null}
               </div>
             </DataRowMain>
@@ -156,7 +156,7 @@ export const Component = () => {
 
           {isCurrentProfileInvalid && (
             <div>
-              <div className="text-destructive font-bold text-sm leading-normal px-3 md:px-5 mb-1">
+              <div className="text-destructive font-bold text-sm leading-normal px-3 @md:px-5 mb-1">
                 Error
               </div>
               <CodeContent
@@ -179,7 +179,7 @@ export const Component = () => {
                         setSelectedProfile(val)
                       }}
                     >
-                      <SelectTrigger className="w-[140px] md:w-[180px] dark:border-black/90">
+                      <SelectTrigger className="w-[140px] md:w-[180px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -192,7 +192,7 @@ export const Component = () => {
                     </Select>
                   ) : (
                     <div className="h-full flex items-center">
-                      <Loader2Icon className="stroke-black/40 animate-spin" />
+                      <Loader2Icon className="text-muted-foreground animate-spin" />
                     </div>
                   )}
                 </DataRowMain>
@@ -216,7 +216,7 @@ export const Component = () => {
 
                     {isLoadingSelectedProfileValidation ||
                     isValidatingSelectedProfileValidation ? (
-                      <Loader2Icon className="stroke-black/40 animate-spin w-4 h-4" />
+                      <Loader2Icon className="text-muted-foreground animate-spin w-4 h-4" />
                     ) : null}
                   </div>
                 </DataRowMain>
@@ -224,7 +224,7 @@ export const Component = () => {
 
               {isSelectProfileInvalid && (
                 <div>
-                  <div className="text-destructive font-bold text-sm leading-normal px-3 md:px-5 mb-1">
+                  <div className="text-destructive font-bold text-sm leading-normal px-3 @md:px-5 mb-1">
                     Error
                   </div>
                   <CodeContent

@@ -84,8 +84,10 @@
       "profile": "管理当前 Surge 配置文件。",
       "dns": "当前的 DNS 缓存记录。",
       "http_capture": "打开 HTTP 截取开关以抓取和查看数据体。",
-      "traffic": "实时统计当前的流量使用情况。"
-    }
+      "traffic": "实时统计当前的流量使用情况。",
+      "external_resources": "配置和模块引用的规则集、脚本等资源。"
+    },
+    "external_resources": "外部资源"
   },
   "traffic_cell": {
     "upload": "上传",
@@ -93,7 +95,8 @@
     "total": "总计"
   },
   "policies": {
-    "test_policy": "测试"
+    "test_policy": "测试",
+    "global": "全局代理"
   },
   "requests": {
     "recent": "最近请求",
@@ -120,7 +123,8 @@
     "traffic": "流量",
     "remark": "备注",
     "kill_connection_button_title": "打断连接",
-    "request_header_title": "请求头信息"
+    "request_header_title": "请求头信息",
+    "ip_info": "远端 IP ASN"
   },
   "traffic": {
     "interfaces": "网络接口",
@@ -159,8 +163,22 @@
     "dynamic": "动态记录",
     "static": "静态记录",
     "comment": "备注",
-    "view_dns": "查看 DNS 记录",
-    "search_domain": "搜索域名"
+    "search_domain": "搜索域名",
+    "expired": "已过期",
+    "view_ip_info": "查看 IP 信息",
+    "ip_info": {
+      "description": "每个解析地址的国家或地区、ASN 和所属组织。",
+      "unsupported": "请将 Surge 升级至 iOS 5.23.0 或 Mac 6.10.0 及以上版本以查看 IP 信息。",
+      "no_address": "该记录没有 IP 地址。"
+    },
+    "detail": {
+      "server": "服务器",
+      "time_cost": "查询耗时",
+      "expires_time": "过期时间",
+      "interface": "接口",
+      "addresses": "地址",
+      "logs": "日志"
+    }
   },
   "devices": {
     "mac_address": "MAC 地址",
@@ -189,7 +207,41 @@
     "empty_list": "暂无设备"
   },
   "modules": {
-    "empty_list": "暂无模块"
+    "empty_list": "暂无模块",
+    "filter_all": "所有模块",
+    "filter_enabled": "已启用的模块",
+    "none_enabled": "没有启用的模块。",
+    "type_internal": "内置",
+    "type_local": "本地",
+    "type_installed": "已安装",
+    "category_other": "其他",
+    "detail": {
+      "enabled": "启用",
+      "description": "描述",
+      "type": "类型",
+      "path": "路径",
+      "sections": "配置段",
+      "content": "内容",
+      "unsupported": "查看模块内容需要 Surge iOS 6.0.0 或 Mac 6.11.0 及以上版本。",
+      "load_failed": "加载模块内容失败。"
+    }
+  },
+  "external_resources": {
+    "empty_list": "没有外部资源",
+    "unsupported": "外部资源需要 Surge iOS 5.23.0 或 Mac 6.10.0 及以上版本。",
+    "update": "更新",
+    "update_all": "全部更新",
+    "updating": "正在更新",
+    "local": "本地",
+    "not_ready": "未就绪",
+    "never_updated": "从未更新",
+    "updated_at": "更新于：{{time}}",
+    "update_failed": "更新失败：{{message}}",
+    "update_all_failed": "{{count}} 个资源更新失败",
+    "main_profile": "主配置文件",
+    "filter_all": "所有项目",
+    "filter_not_ready": "未准备好的项目",
+    "all_ready": "所有资源均已就绪。"
   },
   "Submit": "提交",
   "Clear": "清除",
@@ -226,5 +278,18 @@
     "confirm_delete_profile": {
       "title": "删除配置？"
     }
+  },
+  "outbound": {
+    "title": "出站模式",
+    "rule": "规则",
+    "proxy": "全局代理",
+    "direct": "直连",
+    "ip_check": "IP 检测",
+    "dns_delay": "DNS 延迟",
+    "test_dns_delay": "测试 DNS 延迟"
+  },
+  "geoip": {
+    "lookup_failed": "查询失败",
+    "no_result": "未找到相关信息"
   }
 }

@@ -84,8 +84,10 @@
       "profile": "Mange current Surge profile.",
       "dns": "DNS records managed by Surge.",
       "http_capture": "Turn on HTTP capture switch to dump and inspect the body.",
-      "traffic": "Surge traffic statistics."
-    }
+      "traffic": "Surge traffic statistics.",
+      "external_resources": "Rule sets, scripts and other resources referenced by the profile and modules."
+    },
+    "external_resources": "External Resources"
   },
   "traffic_cell": {
     "upload": "Upload",
@@ -93,7 +95,8 @@
     "total": "Total"
   },
   "policies": {
-    "test_policy": "Test policy"
+    "test_policy": "Test policy",
+    "global": "Global"
   },
   "requests": {
     "recent": "Recent",
@@ -120,7 +123,8 @@
     "traffic": "Traffic",
     "remark": "Remark",
     "kill_connection_button_title": "Kill Connection",
-    "request_header_title": "Request Header"
+    "request_header_title": "Request Header",
+    "ip_info": "Remote IP ASN"
   },
   "traffic": {
     "interfaces": "Interfaces",
@@ -159,8 +163,22 @@
     "dynamic": "Dynamic",
     "static": "Static",
     "comment": "Comment",
-    "view_dns": "Lookup DNS records",
-    "search_domain": "Search domain"
+    "search_domain": "Search domain",
+    "expired": "Expired",
+    "view_ip_info": "View IP information",
+    "ip_info": {
+      "description": "Country, ASN and organization of each resolved address.",
+      "unsupported": "Upgrade Surge to iOS 5.23.0 or Mac 6.10.0 and later to view IP information.",
+      "no_address": "This record has no IP address."
+    },
+    "detail": {
+      "server": "Server",
+      "time_cost": "Query Time",
+      "expires_time": "Expires",
+      "interface": "Interface",
+      "addresses": "Addresses",
+      "logs": "Logs"
+    }
   },
   "devices": {
     "mac_address": "MAC Address",
@@ -189,7 +207,41 @@
     "empty_list": "No Device"
   },
   "modules": {
-    "empty_list": "No Module"
+    "empty_list": "No Module",
+    "filter_all": "All",
+    "filter_enabled": "Enabled",
+    "none_enabled": "No module is enabled.",
+    "type_internal": "Internal",
+    "type_local": "Local",
+    "type_installed": "Installed",
+    "category_other": "Other",
+    "detail": {
+      "enabled": "Enabled",
+      "description": "Description",
+      "type": "Type",
+      "path": "Path",
+      "sections": "Sections",
+      "content": "Content",
+      "unsupported": "Viewing module content requires Surge iOS 6.0.0 or Mac 6.11.0 and later.",
+      "load_failed": "Failed to load module content."
+    }
+  },
+  "external_resources": {
+    "empty_list": "No External Resource",
+    "unsupported": "External resources require Surge iOS 5.23.0 or Mac 6.10.0 and later.",
+    "update": "Update",
+    "update_all": "Update All",
+    "updating": "Updating",
+    "local": "Local",
+    "not_ready": "Not ready",
+    "never_updated": "Never updated",
+    "updated_at": "Updated {{time}}",
+    "update_failed": "Update failed: {{message}}",
+    "update_all_failed": "{{count}} resource(s) failed to update",
+    "main_profile": "Main Profile",
+    "filter_all": "All",
+    "filter_not_ready": "Not Ready",
+    "all_ready": "All resources are ready."
   },
   "Submit": "Submit",
   "Clear": "Clear",
@@ -226,5 +278,18 @@
     "confirm_delete_profile": {
       "title": "Delete this?"
     }
+  },
+  "outbound": {
+    "title": "Outbound Mode",
+    "rule": "Rule",
+    "proxy": "Global Proxy",
+    "direct": "Direct",
+    "ip_check": "IP Check",
+    "dns_delay": "DNS Delay",
+    "test_dns_delay": "Test DNS delay"
+  },
+  "geoip": {
+    "lookup_failed": "Lookup failed",
+    "no_result": "No information found"
   }
 }
